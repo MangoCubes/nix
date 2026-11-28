@@ -26,6 +26,9 @@ in
           (lib.mkIf cfg.androidStudio [ unfreeUnstable.android-studio ])
           (lib.mkIf cfg.heimdall [ pkgs.heimdall-gui ])
         ];
+        home.sessionVariables = lib.mkIf cfg.androidStudio {
+          ANDROID_AVD_HOME = "$HOME/.android/avd";
+        };
       };
 
     services.udev.extraRules = lib.mkIf cfg.heimdall ''

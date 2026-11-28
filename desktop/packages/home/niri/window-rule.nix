@@ -80,6 +80,14 @@
   {
     window-rule = {
       match._props = {
+        title = "^Android Emulator";
+      };
+      default-column-width._props = { };
+    };
+  }
+  {
+    window-rule = {
+      match._props = {
         app-id = "ghidra";
       };
       default-column-width._props = { };

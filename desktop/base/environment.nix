@@ -5,7 +5,7 @@
 }:
 {
   environment.sessionVariables = {
-    QT_QPA_PLATFORM = "wayland";
+    QT_QPA_PLATFORM = "wayland;xcb";
     # Seems to make GTK programs faster?
     GSK_RENDERER = "gl";
     NIXOS_OZONE_WL = "1";
