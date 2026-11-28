@@ -471,52 +471,69 @@ in
         "toggle"
       ];
     };
+
     "Print" = {
       screenshot._props = { };
     };
+    # Shift = Fix range to entire screen
+    # Alt = Fix range to entire window
+    # Ctrl = Do not save to disk
     "Shift+Print" = {
       screenshot-screen = {
         _props = {
-          write-to-disk = false;
+          write-to-disk = true;
         };
       };
     };
     "Alt+Print" = {
       screenshot-window = {
         _props = {
-          write-to-disk = false;
+          write-to-disk = true;
         };
       };
     };
     "Ctrl+Shift+Print" = {
-      screenshot-screen._props = { };
+      screenshot-screen._props = {
+        write-to-disk = false;
+      };
     };
     "Ctrl+Alt+Print" = {
-      screenshot-window._props = { };
+      screenshot-window._props = {
+        write-to-disk = false;
+      };
     };
+
     "XF86Tools" = {
       screenshot._props = { };
     };
+    # Shift = Fix range to entire screen
+    # Alt = Fix range to entire window
+    # Ctrl = Do not save to disk
     "Shift+XF86Tools" = {
       screenshot-screen = {
         _props = {
-          write-to-disk = false;
+          write-to-disk = true;
         };
       };
     };
     "Alt+XF86Tools" = {
       screenshot-window = {
         _props = {
-          write-to-disk = false;
+          write-to-disk = true;
         };
       };
     };
     "Ctrl+Shift+XF86Tools" = {
-      screenshot-screen._props = { };
+      screenshot-screen._props = {
+        write-to-disk = false;
+      };
     };
     "Ctrl+Alt+XF86Tools" = {
-      screenshot-window._props = { };
+      screenshot-window._props = {
+        write-to-disk = false;
+      };
     };
+
     "Mod+Escape" = {
       _props = {
         allow-inhibiting = false;
