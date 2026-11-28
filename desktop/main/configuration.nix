@@ -13,6 +13,7 @@
   custom = {
     android = {
       enable = true;
+      androidStudio = true;
     };
     tablet.enable = true;
     device = {
