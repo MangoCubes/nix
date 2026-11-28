@@ -17,14 +17,14 @@ in
       cleanup = "find . -type d -empty -delete";
       jl = ''sudo journalctl --follow --no-tail -xu "$@" | less -R'';
       jul = ''journalctl --user --follow --no-tail -xu "$@" | less -R'';
+      sc = "sudo systemctl cat $@";
       ss = "sudo systemctl status $@";
       sr = "sudo systemctl restart $@";
       sp = "sudo systemctl stop $@";
-      sv = "cat $(systemctl show $@ --property=FragmentPath --value)";
       sus = "systemctl --user status $@";
       sur = "systemctl --user restart $@";
       sup = "systemctl --user stop $@";
-      suv = "cat $(systemctl --user show $@ --property=FragmentPath --value)";
+      suc = "systemctl --user  $@";
       hml = "journalctl -u home-manager-${username}.service -b";
       km = ''echo "Copy the following into hardware-configuration.nix to get the OS to reboot."; nixos-generate-config --show-hardware-config'';
       currentboot = "journalctl -o short-precise -k";
