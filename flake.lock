@@ -264,6 +264,23 @@
         "type": "github"
       }
     },
+    "imefix": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796002702,
+        "narHash": "sha256-189Wci8nm8l9vS4e13hth6I0QuMZu6e7+sn0tP5xzkA=",
+        "ref": "build",
+        "rev": "d65787fbbd4e4dccfa883b08083712a7f7016904",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@git.int:2222/toolbox/imefix.git"
+      },
+      "original": {
+        "ref": "build",
+        "type": "git",
+        "url": "ssh://git@git.int:2222/toolbox/imefix.git"
+      }
+    },
     "niri": {
       "inputs": {
         "nixpkgs": [
@@ -593,6 +610,7 @@
         "dragevac": "dragevac",
         "grub2-themes": "grub2-themes",
         "home-manager": "home-manager",
+        "imefix": "imefix",
         "niri": "niri",
         "niri-adv-rules": "niri-adv-rules",
         "niri-cursor": "niri-cursor",
