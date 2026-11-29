@@ -15,6 +15,7 @@ in
       nextcloud-client
       inotify-tools
       libsecret
+      rclone
     ]
   );
   imports = [ secrets.desktop.packages.home.nextcloud ];
@@ -47,11 +48,9 @@ in
         };
         Service = {
           Type = "simple";
-          ExecStartPre = "${pkgs.python3}/bin/python ${./nextcloud/init.py}";
-          ExecStart = "${pkgs.python3}/bin/python ${./nextcloud/watch.py}";
+          ExecStart = "${pkgs.bash}/bin/bash ${./nextcloud/watch.sh}";
           Restart = "always";
           RestartSec = "10";
-          TimeoutSec = "infinity";
         };
       };
     };
