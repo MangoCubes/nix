@@ -7,7 +7,6 @@
     ./networking.nix
     ../packages/avahi.nix
     ../packages/wireshark.nix
-    ../packages/games.nix
   ];
   custom.device = {
     type = "laptop";
@@ -19,7 +18,10 @@
       }
     ];
   };
-  custom.android.enable = true;
+  custom.android = {
+    enable = true;
+    androidStudio = true;
+  };
   custom.hibernation.enable = true;
   services.logind.settings.Login = {
     HandlePowerKey = "ignore";

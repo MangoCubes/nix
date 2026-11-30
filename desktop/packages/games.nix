@@ -8,21 +8,25 @@
     {
       pkgs,
       inputs,
-      secrets,
       config,
       ...
     }:
+    let
+      imefix = ".local/lib/wine-imefix/imefix.so";
+    in
     {
       imports = [
         inputs.steam-config-nix.homeModules.default
-        secrets.desktop.packages.home.wine-imefix
       ];
+
+      home.file.${imefix}.source = "${inputs.imefix}/libimefix.so";
 
       programs.steam.config = {
         enable = true;
         apps."1049590" = {
           name = "Eternal Return";
           compatTool = "proton_10";
+          env.LD_PRELOAD = "$HOME/${imefix}:$LD_PRELOAD";
         };
         nonSteamApps."Battle.net" =
           let

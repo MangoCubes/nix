@@ -60,6 +60,10 @@
       url = "git+ssh://git@git.int:2222/main/niri-cursor?ref=glow";
       inputs.nixpkgs.follows = "unstablePkg";
     };
+    imefix = {
+      url = "git+ssh://git@git.int:2222/toolbox/imefix.git?ref=build";
+      flake = false;
+    };
   };
 
   # This @ sign binds inputs to the value that comes after it
