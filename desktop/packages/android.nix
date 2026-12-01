@@ -17,16 +17,29 @@ in
   config = lib.mkIf cfg.enable {
     home-manager.users."${username}" =
       { pkgs, unfreeUnstable, ... }:
+      let
+        androidSdk =
+          (unfreeUnstable.androidenv.composeAndroidPackages {
+            platformVersions = [ "36" ];
+            includeEmulator = true;
+            includeSystemImages = true;
+            systemImageTypes = [ "default" ];
+            abiVersions = [ "x86_64" ];
+          }).androidsdk;
+        androidHome = "${androidSdk}/libexec/android-sdk";
+      in
       {
         home.packages = lib.mkMerge [
           [
             pkgs.android-tools
             pkgs.scrcpy
           ]
-          (lib.mkIf cfg.androidStudio [ unfreeUnstable.android-studio ])
+          (lib.mkIf cfg.androidStudio [ (unfreeUnstable.android-studio.withSdk androidSdk) ])
           (lib.mkIf cfg.heimdall [ pkgs.heimdall-gui ])
         ];
         home.sessionVariables = lib.mkIf cfg.androidStudio {
+          ANDROID_HOME = androidHome;
+          ANDROID_SDK_ROOT = androidHome;
           ANDROID_AVD_HOME = "$HOME/.android/avd";
         };
       };
