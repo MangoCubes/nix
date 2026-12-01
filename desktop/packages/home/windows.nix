@@ -10,6 +10,7 @@ let
       buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.libpng ];
       cmakeFlags = (old.cmakeFlags or [ ]) ++ [
         "-DWINPR_UTILS_IMAGE_PNG=ON"
+        "-DWINPR_UTILS_IMAGE_JPEG=ON"
       ];
     })
   );
