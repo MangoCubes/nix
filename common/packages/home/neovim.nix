@@ -45,6 +45,9 @@ in
         clang-tools
         libxml2
         typescript-language-server
+        typescript
+        nodejs
+        prettier
         vscode-langservers-extracted
       ])
       ++ (with pkgs; [

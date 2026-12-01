@@ -1,4 +1,9 @@
-{ unstable, pkgs, ... }:
+{
+  unstable,
+  pkgs,
+  config,
+  ...
+}:
 let
   genCmdList =
     {
@@ -96,7 +101,7 @@ in
       background-opacity = 0.625;
       background-blur = true;
       background = "#000000";
-      font-size = 10;
+      font-size = if config.custom.device.presentation then 20 else 10;
       window-save-state = "never";
       window-inherit-working-directory = false;
       working-directory = "home";
