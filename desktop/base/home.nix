@@ -45,6 +45,7 @@
         ../packages/home/wlr-which-key.nix
         ../packages/home/nextcloud.nix
         ../packages/home/periodic.nix
+        ../packages/home/packet.nix
         ../packages/home/keepassxc.nix
         ../packages/home/gocryptfs.nix
         ../packages/home/ampterm.nix
