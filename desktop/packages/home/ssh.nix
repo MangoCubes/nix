@@ -1,8 +1,16 @@
-{ config, ... }: {
+{ config, lib, ... }: {
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
     settings = {
+      "dev-vm" = lib.hm.dag.entryBefore [ "*" ] {
+        HostName = "localhost";
+        Port = 2222;
+        ProxyJump = "server-home";
+        ForwardAgent = false;
+        StrictHostKeyChecking = false;
+        UserKnownHostsFile = "/dev/null";
+      };
       "*" = {
         ForwardAgent = true;
         SetEnv = {

@@ -8,7 +8,10 @@
   ...
 }:
 let
-  isServer = config.custom.device.type == "server";
+  isServer = builtins.elem config.custom.device.type [
+    "server"
+    "vm"
+  ];
   zips = [
     "zip"
     "rar"

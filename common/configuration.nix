@@ -9,7 +9,6 @@
     ./security.nix
     ./home.nix
     ./packages/tailscale.nix
-    ./nix.nix
     ./packages/zsh.nix
     ./packages/ssh.nix
     ./packages/podman.nix

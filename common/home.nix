@@ -67,7 +67,7 @@
           });
 
         # This value should be set to what you had when you initially installed NixOS
-        home.stateVersion = "24.11";
+        home.stateVersion = osConfig.system.stateVersion;
       };
     test =
       { osConfig, ... }:

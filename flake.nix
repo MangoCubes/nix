@@ -200,6 +200,7 @@
             # This includes per-machine config based on the flake name
             (configurationRoot + "/${hostname}/configuration.nix")
             (configurationRoot + "/base/configuration.nix")
+            ./common/nix.nix
           ]
           ++ extraModules;
         });
@@ -218,6 +219,29 @@
           extraModules ? [ ],
         }:
         (genSystem ./server { inherit hostname extraModules; });
+      genVMSystem =
+        {
+          hostname,
+          extraModules ? [ ],
+        }:
+        {
+          inherit system;
+          specialArgs = {
+            inherit
+              inputs
+              secrets
+              unfreeUnstable
+              username
+              ;
+          };
+          modules = [
+            { networking.hostName = hostname; }
+            ./common/nix.nix
+            ./vm/${hostname}/configuration.nix
+            ./vm/base/configuration.nix
+          ]
+          ++ extraModules;
+        };
       genImage =
         { hostname }:
         (sysBase {
@@ -249,16 +273,6 @@
       nixosConfigurations.laptop2 = nixpkgs.lib.nixosSystem (genDesktopSystem {
         hostname = "laptop2";
       });
-      # sudo mount /dev/nvme0n1p1 /mnt/boot
-      # sudo mount /dev/nvme0n1p5 /mnt/
-      # sudo mount /dev/nvme0n1p6 /mnt/home
-      #       # sudo nixos-rebuild --flake /home/main/Sync/NixConfig#minimal --install-bootloader boot
-      nixosConfigurations.minimal = nixpkgs.lib.nixosSystem {
-        inherit system;
-        modules = [
-          ./desktop/minimal/configuration.nix
-        ];
-      };
       nixosConfigurations.main = nixpkgs.lib.nixosSystem (genDesktopSystem {
         hostname = "main";
       });
@@ -273,6 +287,12 @@
       });
       nixosConfigurations.server-home = nixpkgs.lib.nixosSystem (genServerSystem {
         hostname = "server-home";
+        extraModules = [
+          ./vm/dev/host.nix
+        ];
+      });
+      nixosConfigurations.dev = nixpkgs.lib.nixosSystem (genVMSystem {
+        hostname = "dev";
       });
       nixosConfigurations.build-qcow2 = nixpkgs.lib.nixosSystem (genImage {
         hostname = "PLACEHOLDER";
