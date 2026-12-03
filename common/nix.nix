@@ -1,4 +1,21 @@
+{ config, lib, ... }:
 {
+  # Refuses to switch or boot into a configuration that belongs to another device
+  system.preSwitchChecks = {
+    hostname = ''
+      current=$(< /proc/sys/kernel/hostname)
+      if [ "$current" != ${lib.escapeShellArg config.networking.hostName} ]; then
+        echo "This configuration is for ${config.networking.hostName}!"
+        exit 1
+      fi
+    '';
+    disks = lib.concatMapStrings (fs: ''
+      if [ ! -e ${lib.escapeShellArg fs.device} ]; then
+        echo "${fs.device} (${fs.mountPoint}) is missing! OS may not boot after this."
+        exit 1
+      fi
+    '') (import ./disks.nix config.fileSystems);
+  };
   nix = {
     # Removes that nix channel thing, which is not useful in flake setup
     channel.enable = false;
