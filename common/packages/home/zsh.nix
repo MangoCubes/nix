@@ -18,10 +18,10 @@ in
       jl = ''sudo journalctl --follow --no-tail -xu "$@" | less -R'';
       jul = ''journalctl --user --follow --no-tail -xu "$@" | less -R'';
       sc = "sudo systemctl cat $@";
-      ss = "sudo systemctl status $@";
+      st = "sudo systemctl status $@";
       sr = "sudo systemctl restart $@";
       sp = "sudo systemctl stop $@";
-      sus = "systemctl --user status $@";
+      sut = "systemctl --user status $@";
       sur = "systemctl --user restart $@";
       sup = "systemctl --user stop $@";
       suc = "systemctl --user  $@";
