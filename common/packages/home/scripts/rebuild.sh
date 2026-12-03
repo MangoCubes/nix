@@ -60,6 +60,7 @@ echo "Install bootloader: $bootloader"
 echo "Boot mode: $boot_mode"
 
 device_name=$(hostname)
+echo "Device: $device_name"
 
 presentation_args=()
 if [ "$presentation" = true ]; then
