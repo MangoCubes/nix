@@ -303,5 +303,13 @@
 
         hostname = "server-home";
       });
+      # nixiso <hostname>
+      legacyPackages.${system}.iso = builtins.mapAttrs (
+        _: target:
+        (nixpkgs.lib.nixosSystem {
+          inherit system;
+          modules = [ (import ./common/iso.nix target.config) ];
+        }).config.system.build.isoImage
+      ) self.nixosConfigurations;
     };
 }
