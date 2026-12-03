@@ -1,7 +1,7 @@
 {
   virtualisation = {
     graphics = false;
-    diskImage = null;
+    writableStoreUseTmpfs = false;
     useNixStoreImage = true;
     writableStore = true;
     qemu.forceAccel = true;
