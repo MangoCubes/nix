@@ -29,6 +29,19 @@ let
     "xar"
     "ms-cab*"
   ];
+  pasteClipboard = pkgs.writeShellScript "yazi-paste-clipboard" ''
+    f=$(mktemp -p .)
+    wl-paste -n > "$f" || exec rm -- "$f"
+    ext=$(${pkgs.file}/bin/file -b --extension "$f" | cut -d/ -f1)
+    if [ "$ext" = "???" ]; then
+      if [ "$(${pkgs.file}/bin/file -b --mime-encoding "$f")" = binary ]; then
+        ext=bin
+      else
+        ext=txt
+      fi
+    fi
+    mv -- "$f" "clipboard-$(date +%Y%m%d-%H%M%S).$ext"
+  '';
 
 in
 {
@@ -283,6 +296,11 @@ in
           {
             on = "P";
             run = ''shell 'wl-paste -t text/uri-list | grep "^file:" | ${pkgs.trurl}/bin/trurl --url-file - --get "{path}" | xargs -r -d "\n" cp -r -t .' '';
+          }
+          {
+            on = "<C-p>";
+            run = "shell '${pasteClipboard}'";
+            desc = "Create file from clipboard content";
           }
           {
             on = "<C-g>";
