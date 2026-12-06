@@ -24,15 +24,34 @@
     };
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
     unstablePkg.url = "github:nixos/nixpkgs/nixos-unstable";
-    niri-adv-rules.url = "github:MangoCubes/niri-adv-rules";
-    ampterm.url = "github:MangoCubes/ampterm/dev";
-    qagenda.url = "github:MangoCubes/qagenda/dev";
-    dragevac.url = "github:MangoCubes/dragevac";
+    niri-adv-rules = {
+      url = "github:MangoCubes/niri-adv-rules";
+      inputs.nixpkgs.follows = "unstablePkg";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
+    ampterm = {
+      url = "github:MangoCubes/ampterm/dev";
+      inputs.nixpkgs.follows = "unstablePkg";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
+    qagenda = {
+      url = "github:MangoCubes/qagenda/dev";
+      inputs.nixpkgs.follows = "unstablePkg";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
+    dragevac = {
+      url = "github:MangoCubes/dragevac";
+      inputs.nixpkgs.follows = "unstablePkg";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "unstablePkg";
     };
-    ags.url = "github:aylur/ags";
+    ags = {
+      url = "github:aylur/ags";
+      inputs.nixpkgs.follows = "unstablePkg";
+    };
     grub2-themes.url = "github:vinceliuice/grub2-themes";
     sops-nix.url = "github:Mic92/sops-nix";
     self.submodules = true;
