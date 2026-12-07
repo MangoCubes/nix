@@ -86,15 +86,6 @@ in
         "openconfig"
       ];
     };
-    "Mod+Ctrl+B" = {
-      spawn._args = [
-        "rofi"
-        "-show"
-        "browser"
-        "-modes"
-        "\"browser:rofi-browser\""
-      ];
-    };
     "Mod+C" = {
       spawn._args = [
         "wlr-which-key"
