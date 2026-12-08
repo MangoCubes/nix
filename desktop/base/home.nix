@@ -19,7 +19,6 @@
       ];
       home.activation.dirs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         mkdir -p ${config.custom.bookmarks.Temp.path}
-        mkdir -p "${config.custom.bookmarks."Local Documents".path}"
         mkdir -p ${config.custom.bookmarks.Downloads.path}
       '';
       imports = [
