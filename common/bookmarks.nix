@@ -20,11 +20,6 @@ in
       path = "${home}/Downloads";
       keys = [ "d" ];
     };
-    "Local Documents" = {
-      path = "${home}/LocalDocuments";
-      keys = [ "L" ];
-    };
-
     Nextcloud = {
       path = "${home}/Nextcloud";
       keys = [ "N" ];
