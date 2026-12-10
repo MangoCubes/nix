@@ -238,40 +238,6 @@
           extraModules ? [ ],
         }:
         (genSystem ./server { inherit hostname extraModules; });
-      genVMSystem =
-        {
-          hostname,
-          extraModules ? [ ],
-        }:
-        {
-          inherit system;
-          specialArgs = {
-            inherit
-              inputs
-              secrets
-              unfreeUnstable
-              username
-              ;
-          };
-          modules = [
-            { networking.hostName = hostname; }
-            ./minimal/configuration.nix
-            ./vm/${hostname}/configuration.nix
-            ./vm/base/configuration.nix
-          ]
-          ++ extraModules;
-        };
-      genImage =
-        { hostname }:
-        (sysBase {
-          inherit hostname;
-          extraModules = [
-            ./server/image/qcow.nix
-            ./server/base/configuration.nix
-            # This includes per-machine config based on the flake name
-            ./server/${hostname}/configuration.nix
-          ];
-        });
     in
     {
       # This creates a development shell
@@ -306,19 +272,13 @@
       });
       nixosConfigurations.server-home = nixpkgs.lib.nixosSystem (genServerSystem {
         hostname = "server-home";
-        extraModules = [
-          ./vm/dev/host.nix
-        ];
-      });
-      nixosConfigurations.dev = nixpkgs.lib.nixosSystem (genVMSystem {
-        hostname = "dev";
-      });
-      nixosConfigurations.build-qcow2 = nixpkgs.lib.nixosSystem (genImage {
-        hostname = "PLACEHOLDER";
       });
       # Generate ISO file with =nix build path://$HOME/Sync/NixConfig#nixosConfigurations.installer.config.system.build.isoImage -o ~/Temp/result=
       nixosConfigurations.installer = nixpkgs.lib.nixosSystem (genServerSystem {
-        extraModules = [ "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-base.nix" ];
+        extraModules = [
+          "${nixpkgs}/nixos/modules/installer/cd-dvd/installation-cd-base.nix"
+          { custom.dev-vm.enable = nixpkgs.lib.mkForce false; }
+        ];
 
         hostname = "server-home";
       });

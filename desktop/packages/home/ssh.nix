@@ -1,16 +1,32 @@
-{ config, lib, ... }: {
-  programs.ssh = {
-    enable = true;
-    enableDefaultConfig = false;
-    settings = {
-      "dev-vm" = lib.hm.dag.entryBefore [ "*" ] {
+{
+  config,
+  osConfig,
+  lib,
+  ...
+}:
+let
+  dev-vms = osConfig.custom.fn.forHosts (
+    hostname: host:
+    let
+      cfg = host.custom.dev-vm;
+    in
+    lib.optionalAttrs cfg.enable {
+      ${cfg.name} = lib.hm.dag.entryBefore [ "*" ] {
         HostName = "localhost";
         Port = 2222;
-        ProxyJump = "server-home";
+        ProxyJump = hostname;
         ForwardAgent = false;
         StrictHostKeyChecking = false;
         UserKnownHostsFile = "/dev/null";
       };
+    }
+  );
+in
+{
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings = dev-vms // {
       "*" = {
         ForwardAgent = true;
         SetEnv = {

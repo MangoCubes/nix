@@ -9,5 +9,6 @@
     ./traefik.nix
     ./home.nix
   ];
+  custom.dev-vm.enable = true;
   system.stateVersion = "25.11";
 }
