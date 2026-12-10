@@ -76,7 +76,7 @@
           sqlitebrowser
         ])
         (with pkgs; [
-          webcord
+          jq
           dconf
           tor-browser
           python3

@@ -26,6 +26,7 @@
       addons = with pkgs; [
         fcitx5-hangul
         fcitx5-gtk
+        fcitx5-mozc
       ];
       waylandFrontend = true;
       settings = {
