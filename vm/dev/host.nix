@@ -21,8 +21,19 @@ in
       default = "${config.networking.hostName}-vm";
     };
     memory = lib.mkOption {
-      type = lib.types.int;
-      description = "The guest's RAM in GB";
+      type = lib.types.nullOr lib.types.ints.positive;
+      default = null;
+      description = "Amount of RAM the VM can use at max (null means 50%)";
+    };
+    cores = lib.mkOption {
+      type = lib.types.ints.positive;
+      default = 1;
+      description = "The guest's CPU cores";
+    };
+    disk = lib.mkOption {
+      type = lib.types.ints.positive;
+      default = 64;
+      description = "The guest's disk size in GB";
     };
     readOnly = lib.mkOption {
       type = lib.types.listOf lib.types.str;
@@ -59,6 +70,8 @@ in
             networking.hostName = cfg.name;
             virtualisation = {
               memorySize = cfg.memory * 1024;
+              cores = cfg.cores;
+              diskSize = cfg.disk * 1024;
               forwardPorts = [
                 {
                   host.address = "127.0.0.1";
