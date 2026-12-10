@@ -24,6 +24,16 @@ in
       type = lib.types.int;
       description = "The guest's RAM in GB";
     };
+    cores = lib.mkOption {
+      type = lib.types.ints.positive;
+      default = 1;
+      description = "The guest's CPU cores";
+    };
+    disk = lib.mkOption {
+      type = lib.types.ints.positive;
+      default = 64;
+      description = "The guest's disk size in GB";
+    };
     readOnly = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
@@ -59,6 +69,8 @@ in
             networking.hostName = cfg.name;
             virtualisation = {
               memorySize = cfg.memory * 1024;
+              cores = cfg.cores;
+              diskSize = cfg.disk * 1024;
               forwardPorts = [
                 {
                   host.address = "127.0.0.1";
