@@ -13,6 +13,7 @@
     ./packages/ssh.nix
     ./packages/podman.nix
     ./packages/podman/traefik.nix
+    ../vm/dev/host.nix
   ];
   custom.ssh = config.custom.device.type != "vm";
   services.udisks2 = {
