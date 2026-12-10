@@ -46,5 +46,7 @@
   custom.dev-vm = {
     enable = true;
     memory = 8;
+    cores = 6;
+    disk = 64;
   };
 }
