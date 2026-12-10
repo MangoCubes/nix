@@ -67,6 +67,12 @@ in
                 }
               ];
             };
+            swapDevices = lib.mkVMOverride [
+              {
+                device = "/var/lib/swapfile";
+                size = cfg.memory * 2 * 1024;
+              }
+            ];
           }
           ../../minimal/configuration.nix
           ./configuration.nix

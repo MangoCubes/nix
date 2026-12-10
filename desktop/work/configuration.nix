@@ -43,4 +43,8 @@
     enable = true;
     userControlled = true;
   };
+  custom.dev-vm = {
+    enable = true;
+    memory = 8;
+  };
 }
