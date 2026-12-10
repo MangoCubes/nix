@@ -71,6 +71,7 @@
       inputs.nixpkgs.follows = "unstablePkg";
     };
     steam-config-nix.url = "github:different-name/steam-config-nix";
+    floorp.url = "github:FyukMdaa/Floorp-flake";
     niri = {
       url = "git+ssh://git@git.int:2222/main/niri.git?ref=main";
       inputs.nixpkgs.follows = "unstablePkg";
