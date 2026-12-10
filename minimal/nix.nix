@@ -1,7 +1,5 @@
 { config, lib, ... }:
 {
-  imports = [ ./fn.nix ];
-
   # Refuses to switch or boot into a configuration that belongs to another device
   system.preSwitchChecks = {
     hostname = ''
