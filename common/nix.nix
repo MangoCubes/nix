@@ -1,5 +1,7 @@
 { config, lib, ... }:
 {
+  imports = [ ./fn.nix ];
+
   # Refuses to switch or boot into a configuration that belongs to another device
   system.preSwitchChecks = {
     hostname = ''
@@ -14,7 +16,7 @@
         echo "${fs.device} (${fs.mountPoint}) is missing! OS may not boot after this."
         exit 1
       fi
-    '') (import ./disks.nix config.fileSystems);
+    '') (config.custom.fn.disks config.fileSystems);
   };
   nix = {
     # Removes that nix channel thing, which is not useful in flake setup
