@@ -3,6 +3,7 @@
   lib,
   config,
   osConfig,
+  inputs,
   ...
 }:
 let
@@ -147,6 +148,7 @@ in
   ];
   programs.floorp = {
     enable = true;
+    package = inputs.floorp.packages.${pkgs.stdenv.hostPlatform.system}.default;
     policies = (policy network);
     profiles = (lib.mkMerge (map genProfile profiles));
   };
