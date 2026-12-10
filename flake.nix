@@ -219,7 +219,7 @@
             # This includes per-machine config based on the flake name
             (configurationRoot + "/${hostname}/configuration.nix")
             (configurationRoot + "/base/configuration.nix")
-            ./common/nix.nix
+            ./minimal/configuration.nix
           ]
           ++ extraModules;
         });
@@ -255,7 +255,7 @@
           };
           modules = [
             { networking.hostName = hostname; }
-            ./common/nix.nix
+            ./minimal/configuration.nix
             ./vm/${hostname}/configuration.nix
             ./vm/base/configuration.nix
           ]
