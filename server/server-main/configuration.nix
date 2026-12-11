@@ -6,6 +6,7 @@
   ...
 }:
 {
+  custom.domain = "skew.ch";
   programs.fuse = {
     userAllowOther = true;
     enable = true;
