@@ -7,6 +7,4 @@
       "Comodo AAA Services root"
     ];
   };
-  # CVE-2025-32438
-  systemd.shutdownRamfs.enable = false;
 }

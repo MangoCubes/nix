@@ -6,7 +6,6 @@
     ./time.nix
     ./users.nix
     ./environment.nix
-    ./security.nix
     ./home.nix
     ./packages/tailscale.nix
     ./packages/zsh.nix
