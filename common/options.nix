@@ -1,5 +1,9 @@
 { lib, ... }:
 {
+  options.custom.domain = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+  };
   options.custom.device = lib.mkOption {
     type = lib.types.submodule {
       options.type = lib.mkOption {

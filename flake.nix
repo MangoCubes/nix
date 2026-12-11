@@ -29,11 +29,7 @@
       inputs.nixpkgs.follows = "unstablePkg";
       inputs.rust-overlay.follows = "rust-overlay";
     };
-    ampterm = {
-      url = "github:MangoCubes/ampterm/dev";
-      inputs.nixpkgs.follows = "unstablePkg";
-      inputs.rust-overlay.follows = "rust-overlay";
-    };
+    ampterm.url = "github:MangoCubes/ampterm/master";
     qagenda = {
       url = "github:MangoCubes/qagenda/dev";
       inputs.nixpkgs.follows = "unstablePkg";

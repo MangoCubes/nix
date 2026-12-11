@@ -14,6 +14,7 @@
 
     secrets.server-network.restic
     ../packages/restic.nix
-
   ];
+
+  custom.domain = "vpn.skew.ch";
 }
