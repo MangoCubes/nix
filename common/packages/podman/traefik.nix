@@ -7,6 +7,11 @@
   ...
 }:
 let
+  sslDirectory = "/etc/traefik/ssl";
+  sslVolume = "traefik";
+  storage =
+    config.custom.traefik.static.certificatesResolvers.localca.acme.storage
+      or "${sslDirectory}/local.json";
   dynamicFile = (pkgs.formats.yaml { }).generate "config.yml" (
     lib.attrsets.recursiveUpdate {
       http = {
@@ -42,7 +47,7 @@ let
         caServer = "https://ca.int/acme/intranet/directory";
         email = "traefik@mail.int";
         tlsChallenge = true;
-        storage = "/etc/traefik/ssl/local.json";
+        inherit storage;
       };
 
       certificatesResolvers.letsencrypt.acme = {
@@ -102,6 +107,23 @@ in
         );
       in
       {
+        home.packages = lib.mkIf isTraefikUsed [
+          (pkgs.writeShellApplication {
+            name = "traefik-renew-local";
+            runtimeInputs = (
+              with pkgs;
+              [
+                jq
+                util-linux
+              ]
+            );
+            text = ''
+              ssl_volume=${lib.escapeShellArg sslVolume}
+              storage=${lib.escapeShellArg (lib.removePrefix "${sslDirectory}/" storage)}
+              ${builtins.readFile ./traefik/renew-local.sh}
+            '';
+          })
+        ];
         services.podman = {
           containers.traefik = lib.mkIf isTraefikUsed {
             network = [ "proxy" ];
@@ -114,7 +136,7 @@ in
             volumes = [
               "${staticFile}:/etc/traefik/traefik.yaml"
               "${dynamicFile}:/etc/traefik/config.yaml"
-              "traefik:/etc/traefik/ssl"
+              "${sslVolume}:${sslDirectory}"
               "/etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt"
               "${secrets.res}/keys/root.crt:/etc/ssl/certs/home.crt"
               "/run/user/1000/podman/podman.sock:/run/user/1000/podman/podman.sock"
