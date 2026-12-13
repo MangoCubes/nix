@@ -12,7 +12,7 @@
       exclusive = true;
       actions = [
         {
-          title = "Quick Sync";
+          title = "Move to Quick Sync";
           command = [
             "mv"
             "%ITEMS"
@@ -20,7 +20,6 @@
           ];
           concat = " ";
           accept = [ "text/uri-list" ];
-          on_drop = "NoAction";
           block_self_drop = false;
         }
         {
@@ -32,7 +31,6 @@
           ];
           concat = " ";
           accept = [ "text/uri-list" ];
-          on_drop = "NoAction";
           block_self_drop = false;
         }
       ];
