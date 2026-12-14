@@ -18,7 +18,7 @@ bootloader=false
 # Use boot instead of switch
 boot_mode=false
 
-flake="git+file://$HOME/Sync/NixConfig"
+flake="path:$HOME/Sync/NixConfig"
 
 # echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPJ9m2s/tdx27U3vGRk6BH06qd0y47oqi2dCuozzGKug gitea@skew.ch" > /home/main/Temp/pub.key
 # chmod 600 /home/main/Temp/pub.key
