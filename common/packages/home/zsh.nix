@@ -24,7 +24,7 @@ in
       sut = "systemctl --user status $@";
       sur = "systemctl --user restart $@";
       sup = "systemctl --user stop $@";
-      suc = "systemctl --user  $@";
+      suc = "systemctl --user cat $@";
       hml = "journalctl -u home-manager-${username}.service -b";
       km = ''echo "Copy the following into hardware-configuration.nix to get the OS to reboot."; nixos-generate-config --show-hardware-config'';
       currentboot = "journalctl -o short-precise -k";
