@@ -22,7 +22,6 @@
     enable = true;
     androidStudio = true;
   };
-  custom.hibernation.enable = true;
   services.logind.settings.Login = {
     HandlePowerKey = "ignore";
   };
