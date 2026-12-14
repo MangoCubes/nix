@@ -2,6 +2,8 @@
 {
   home-manager.users."${username}" =
     {
+      inputs,
+      lib,
       pkgs,
       unfreeUnstable,
       unstable,
@@ -14,6 +16,9 @@
         ../packages/home/obs.nix
       ];
       custom.microsoftTeams.enable = true;
+      programs.ghostty.package =
+        lib.mkForce
+          inputs.ghosttyPkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.ghostty;
       home.packages = [
         pkgs.iw
         unfreeUnstable.osu-lazer-bin

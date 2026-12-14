@@ -24,6 +24,8 @@
     };
     # nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
     unstablePkg.url = "github:nixos/nixpkgs/nixos-unstable";
+    # IT WAS GHOSTTY THAT LAGGED MY DEVICE
+    ghosttyPkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     niri-adv-rules = {
       url = "github:MangoCubes/niri-adv-rules";
       inputs.nixpkgs.follows = "unstablePkg";

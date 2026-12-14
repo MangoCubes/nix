@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   inputs,
   secrets,
   pkgs,
@@ -164,12 +165,16 @@ let
     ])
     ++ [
       {
-        blur = {
-          passes = 3;
-          offset = 3;
-          noise = 0.02;
-          saturation = 1.5;
-        };
+        blur =
+          if osConfig.networking.hostName == "work" then
+            { off._props = { }; }
+          else
+            {
+              passes = 3;
+              offset = 3;
+              noise = 0.02;
+              saturation = 1.5;
+            };
       }
       {
         environment.DISPLAY._args = [
