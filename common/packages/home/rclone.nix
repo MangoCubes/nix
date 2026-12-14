@@ -41,7 +41,7 @@ in
               config.sops.secrets."${name}".path
             } --vfs-cache-mode full mount "${name}:" %h/Mounts/${name} ${flags} -vv'';
             Environment = [ "PATH=${wrapperDir}:$PATH" ];
-            ExecStop = "${wrapperDir}/fusermount -u %h/Mounts/${name}";
+            ExecStop = "${wrapperDir}/fusermount3 -u %h/Mounts/${name}";
           };
           Install.WantedBy = lib.mkIf (deviceType == "server") [ "default.target" ];
         };
