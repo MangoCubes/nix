@@ -17,9 +17,13 @@
               name = lib.mkOption {
                 type = lib.types.str;
               };
-              promisc = lib.mkOption {
-                type = lib.types.bool;
-                default = false;
+              mode = lib.mkOption {
+                type = lib.types.enum [
+                  "managed"
+                  "promisc"
+                  "aircrack"
+                ];
+                default = "managed";
               };
             };
           }
