@@ -10,13 +10,21 @@
         type = lib.types.str;
       };
       options.secondary = lib.mkOption {
-        # With a type of string
-        type = lib.types.str;
+        default = null;
+        type = lib.types.nullOr (
+          lib.types.submodule {
+            options = {
+              name = lib.mkOption {
+                type = lib.types.str;
+              };
+              promisc = lib.mkOption {
+                type = lib.types.bool;
+                default = false;
+              };
+            };
+          }
+        );
       };
-    };
-    default = {
-      primary = "";
-      secondary = "";
     };
   };
 }

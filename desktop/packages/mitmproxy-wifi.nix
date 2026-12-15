@@ -24,8 +24,8 @@
     };
   networking.firewall = {
     extraCommands = ''
-      iptables -t nat -A PREROUTING -i ${config.custom.networking.secondary} -p tcp --dport 80 -j REDIRECT --to-port 8080 # Redirect HTTP to the MITMProxy
-      iptables -t nat -A PREROUTING -i ${config.custom.networking.secondary} -p tcp --dport 443 -j REDIRECT --to-port 8080 # Redirect HTTPS to the MITMProxy
+      iptables -t nat -A PREROUTING -i ${config.custom.networking.secondary.name} -p tcp --dport 80 -j REDIRECT --to-port 8080 # Redirect HTTP to the MITMProxy
+      iptables -t nat -A PREROUTING -i ${config.custom.networking.secondary.name} -p tcp --dport 443 -j REDIRECT --to-port 8080 # Redirect HTTPS to the MITMProxy
     '';
     enable = true;
     allowedTCPPorts = [
