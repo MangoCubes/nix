@@ -51,7 +51,6 @@ in
         command = "nvim";
       })
       ++ [ "${config.custom.bookmarks.Notes.path}/Org/Main.org" ];
-    "Mod+Shift+W".focus-workspace = "windows";
     "Mod+S".spawn = "rofi-search";
     "Mod+R".spawn._args = [
       "rofi"
