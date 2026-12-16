@@ -61,6 +61,8 @@ in
       HOME = "${config.home.homeDirectory}/Windows";
       DISK_SIZE = "16G";
       CPU_CORES = "4";
+      BALLOONING = "Y";
+      BALLOONING_MIN_MEM = "1G";
     };
     devices = [
       "/dev/net/tun"
