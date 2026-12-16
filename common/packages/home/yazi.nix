@@ -248,7 +248,7 @@ in
           }
           {
             url = "*.org";
-            use = [ "detach" ];
+            use = [ (if isServer then "edit" else "detach") ];
           }
           # Text
           {

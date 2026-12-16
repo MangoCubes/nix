@@ -1,8 +1,8 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 let
   japanese = ''
-    d browser https://ja.dict.naver.com;
-    d xournalpp;
+    n browser https://ja.dict.naver.com;
+    n ${pkgs.xournalpp}/bin/xournalpp;
   '';
 in
 [
