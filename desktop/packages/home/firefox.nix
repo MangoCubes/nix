@@ -96,14 +96,12 @@ let
     ];
     DisableSetDesktopBackground = true;
   };
-  searches = (import ./firefox/search.nix);
 in
 let
   genProfile =
     {
       name,
       id,
-      engines ? [ ],
       resetOnClose ? false,
       vpn ? false,
       ...
@@ -125,12 +123,6 @@ let
             }
           );
         }
-        (lib.mkIf ((builtins.length engines) != 0) {
-          search = {
-            engines = (lib.mkMerge (map (k: { "${k}" = searches."${k}"; }) engines));
-            force = true;
-          };
-        })
       ];
     };
   profilebrowser = pkgs.writeShellScriptBin "profilebrowser" ''floorp -P "$@"'';
