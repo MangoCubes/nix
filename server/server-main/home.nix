@@ -10,11 +10,6 @@
         ../packages/home/podman/matrix.nix
         ../packages/home/podman/redlib.nix
         ../packages/home/podman/searxng.nix
-        ((import ../packages/home/podman/anubis.nix) {
-          url = "r.genit.al";
-          port = 8080;
-          target = "redlib";
-        })
         ../packages/home/podman/phpmyadmin.nix
         ../packages/home/podman/atuin.nix
         ../packages/home/podman/gitea.nix

@@ -27,8 +27,13 @@ in
       let
         podman-watcher = pkgs.callPackage ./podman/podman-watcher.nix { };
         mkContainer = c: (import ./podman/podman.nix c) { inherit lib config pkgs; };
-        containerConfigs = builtins.attrValues (
-          builtins.mapAttrs (name: c: mkContainer (c // { inherit name; })) config.custom.podman.containers
+        containerConfigs = lib.mapAttrsToList (
+          name: c: mkContainer (c // { inherit name; })
+        ) config.custom.podman.containers;
+        anubisConfigs = (
+          lib.mapAttrsToList (name: c: mkContainer (import ./podman/anubis.nix name c)) (
+            lib.filterAttrs (_: c: c.anubis) config.custom.podman.containers
+          )
         );
         # Name of VPNs to use
         vpnKeys = lib.unique (
@@ -79,10 +84,10 @@ in
           }
         ) (lib.filterAttrs (_: c: c.redis) config.custom.podman.containers);
         # All container configs in a form of list
-        allConfigs = containerConfigs ++ vpnConfigs ++ postgresqlConfigs ++ redisConfigs;
+        allConfigs = containerConfigs ++ anubisConfigs ++ vpnConfigs ++ postgresqlConfigs ++ redisConfigs;
         mergeAll = key: lib.mkMerge (builtins.catAttrs key allConfigs);
         # List of all container services
-        services = builtins.map (name: "podman-${name}.service") (
+        services = map (name: "podman-${name}.service") (
           builtins.attrNames config.services.podman.containers
         );
         podmanStatus = pkgs.writeShellScriptBin "podman-status" ''
@@ -90,17 +95,17 @@ in
         '';
         podmanStart = pkgs.writeShellScriptBin "podman-start" (
           builtins.concatStringsSep "\n" (
-            builtins.map (s: ''(echo "Starting ${s}..." && systemctl --user start ${s} &); '') services
+            map (s: ''(echo "Starting ${s}..." && systemctl --user start ${s} &); '') services
           )
         );
         podmanRestart = pkgs.writeShellScriptBin "podman-restart" (
           builtins.concatStringsSep "\n" (
-            builtins.map (s: ''(echo "Restarting ${s}..." && systemctl --user restart ${s} &); '') services
+            map (s: ''(echo "Restarting ${s}..." && systemctl --user restart ${s} &); '') services
           )
         );
         podmanStop = pkgs.writeShellScriptBin "podman-stop" (
           builtins.concatStringsSep "\n" (
-            builtins.map (s: ''(echo "Stopping ${s}..." && systemctl --user stop ${s} &); '') services
+            map (s: ''(echo "Stopping ${s}..." && systemctl --user stop ${s} &); '') services
           )
         );
         vpnSecrets = name: {
@@ -130,7 +135,7 @@ in
             services.podman.containers = mergeAll "container";
           }
           (lib.mkIf isPodmanUsed {
-            sops.secrets = lib.mkMerge (builtins.map vpnSecrets vpnKeys);
+            sops.secrets = lib.mkMerge (map vpnSecrets vpnKeys);
             services.podman = {
               autoUpdate.enable = true;
               enable = true;
