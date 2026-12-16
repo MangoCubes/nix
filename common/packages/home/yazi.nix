@@ -57,7 +57,7 @@ in
     };
     mimeApps.defaultApplications =
       let
-        zipsDefault = builtins.map (n: {
+        zipsDefault = map (n: {
           "application/${n}" = "yazi-term.desktop";
         }) zips;
         merged = builtins.foldl' (x: y: x // y) { } zipsDefault;
@@ -414,7 +414,7 @@ in
           owner = "yazi-rs";
           repo = "plugins";
           rev = "main";
-          hash = "sha256-IDmmXzQKFx3QZ9u5lMwcTOeWeMPWzIBeKBXkGAgJMaI=";
+          hash = "sha256-yOdK1DM7SQEhtF4sjVZUxrsftvcNS5dD23dC90zb5y4=";
         };
       in
       {

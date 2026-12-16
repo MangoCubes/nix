@@ -121,6 +121,12 @@ in
     };
     "Mod+Shift+L" = {
       spawn._args = [
+        "dragevac"
+        "free"
+      ];
+    };
+    "Mod+Ctrl+L" = {
+      spawn._args = [
         "wlr-which-key"
         "dragevac"
       ];

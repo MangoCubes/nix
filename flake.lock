@@ -90,11 +90,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797185800,
-        "narHash": "sha256-hA4fvZI5jUnK+TiJA6U0LKoxj+hp2FOgSHkRlekp848=",
+        "lastModified": 1797355530,
+        "narHash": "sha256-sgpjE3cyKsQQTzlbsElB0i45+e98cRrUN1x3mhHWXCY=",
         "owner": "MangoCubes",
         "repo": "dragevac",
-        "rev": "3db740300b130d9c14be332816ad7e89fc2c6544",
+        "rev": "d623d3c3602cd8cbfd5d205ba9961a8e0b76dca4",
         "type": "github"
       },
       "original": {
