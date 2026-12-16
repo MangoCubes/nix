@@ -44,8 +44,8 @@ let
     outside = "${start}/bin/podman-start.sh";
   }
   ++ mounts;
-  diskPaths = builtins.map (m: m.outside) (builtins.filter (m: m.create or true) mounts);
-  defaultPaths = builtins.map (path: "${config.home.homeDirectory}/.podman/${path}") (
+  diskPaths = map (m: m.outside) (builtins.filter (m: m.create or true) mounts);
+  defaultPaths = map (path: "${config.home.homeDirectory}/.podman/${path}") (
     lib.optionals (volumes != [ ] || mounts != [ ]) [
       "mounts/${name}"
       "logs/${name}"
@@ -57,11 +57,9 @@ let
     uid != null
   ) "PATH=/run/wrappers/bin:$PATH ${pkgs.rootlesskit}/bin/rootlesskit";
   mkDiskPaths = builtins.concatStringsSep "\n" (
-    builtins.map (p: "${rootless} mkdir -p ${lib.escapeShellArg p}") (diskPaths ++ defaultPaths)
+    map (p: "${rootless} mkdir -p ${lib.escapeShellArg p}") (diskPaths ++ defaultPaths)
     ++ lib.optionals (uid != null) (
-      builtins.map (
-        p: "${rootless} chown ${toString uid}:${toString uid} ${lib.escapeShellArg p}"
-      ) diskPaths
+      map (p: "${rootless} chown ${toString uid}:${toString uid} ${lib.escapeShellArg p}") diskPaths
     )
   );
   mkDiskPathsScript = lib.mkIf (
@@ -84,7 +82,7 @@ let
   genRouters =
     index: entry:
     let
-      routerName = "${name}-${builtins.toString index}";
+      routerName = "${name}-${toString index}";
       hasUrl = entry.url != null;
       rule = if hasUrl then "Host(`${entry.url}`)" else entry.rule;
 
@@ -108,7 +106,7 @@ let
           if builtins.isAttrs val then
             acc // (flattenAttrs newKey val)
           else
-            acc // { "${newKey}" = (builtins.toString val); }
+            acc // { "${newKey}" = (toString val); }
         ) { } (builtins.attrNames attrs);
 
       extraRouterLabels = flattenAttrs "traefik.http.routers.${routerName}" (entry.extraRouterConfig);
@@ -126,7 +124,7 @@ let
       "traefik.http.routers.${routerName}.tls" = "true";
       "traefik.http.routers.${routerName}.tls.certResolver" = certResolver;
       # Specify the port in the container the router routes the requests to
-      "traefik.http.services.s-${routerName}.loadbalancer.server.port" = (builtins.toString entry.port);
+      "traefik.http.services.s-${routerName}.loadbalancer.server.port" = (toString entry.port);
     }
     // extraRouterLabels
     // extraServiceLabels;
@@ -135,10 +133,10 @@ let
 
   # List of containers this container needs running already to get it running
   deps =
-    (lib.optionals (dependsOn != null) (builtins.map (e: "podman-${e}.service") dependsOn))
+    (lib.optionals (dependsOn != null) (map (e: "podman-${e}.service") dependsOn))
     ++ [ "podman.socket" ]
     ++ (lib.optional vpnEnabled "podman-${vpnContainer}.service");
-  dbDeps = builtins.map (db: "podman-${db}-${name}.service") (
+  dbDeps = map (db: "podman-${db}-${name}.service") (
     (lib.optional (postgresql != null) "postgresql") ++ (lib.optional redis "redis")
   );
   # We generate Traefik labels for each domain entry
@@ -181,10 +179,8 @@ in
   container."${name}" = {
     # Podman volumes are named after the container and the path inside it
     volumes =
-      builtins.map (inside: "${name}${builtins.replaceStrings [ "/" ] [ "-" ] inside}:${inside}") volumes
-      ++ builtins.map (
-        m: "${m.outside}:${m.inside}${lib.optionalString (m.readOnly or false) ":ro"}"
-      ) allMounts;
+      map (inside: "${name}${builtins.replaceStrings [ "/" ] [ "-" ] inside}:${inside}") volumes
+      ++ map (m: "${m.outside}:${m.inside}${lib.optionalString (m.readOnly or false) ":ro"}") allMounts;
     inherit
       environmentFile
       image

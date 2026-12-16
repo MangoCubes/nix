@@ -37,7 +37,7 @@ in
           };
         })) "Paths outside the container to bind mount into the container";
         backup = list hostPath "Directories outside the container to include in backups" // {
-          apply = builtins.map path;
+          apply = map path;
         };
         ports = list lib.types.str "Ports to expose";
         environment = attrs (lib.types.oneOf [
@@ -79,6 +79,7 @@ in
           };
         }) "PostgreSQL container to create alongside, named postgresql-<name>";
         redis = bool false "Redis container to create alongside, named redis-<name>";
+        anubis = bool false "Anubis container to create alongside, named anubis-<name>";
       };
     }) null;
     dnsProvider = required lib.types.str null;

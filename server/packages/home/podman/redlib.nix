@@ -1,22 +1,38 @@
-{ pkgs, ... }:
+{
+  config,
+  pkgs,
+  ...
+}:
 let
-  rlcheck = pkgs.writeShellScriptBin "rlcheck" (
-    builtins.replaceStrings
-      [ "@timeout@" "@curl@" "@systemctl@" ]
-      [ "${pkgs.coreutils}/bin/timeout" "${pkgs.curl}/bin/curl" "${pkgs.systemd}/bin/systemctl" ]
-      (builtins.readFile ./redlib/rlcheck.sh)
-  );
+  sessionMount = {
+    outside = "${config.home.homeDirectory}/.podman/redlib";
+    inside = "/etc/redlib";
+    readOnly = true;
+  };
+  rlcheck = pkgs.writeShellScriptBin "rlcheck" (builtins.readFile ./redlib/rlcheck.sh);
 in
 {
   custom.podman.containers.redlib = {
-    image = "ghcr.io/cycneuramus/containers:redlib";
+    image = "ghcr.io/nachtalb/redlib@sha256:85d694d73cc34e08a769a5ba7287d3ec3595463e9c14cd78a9a7f10fc39b1f7d";
     vpn = "redlib";
+    anubis = true;
+    domain = [
+      {
+        url = "r.genit.al";
+        port = 8080;
+      }
+    ];
+    mounts = [ sessionMount ];
     dropCapabilities = [ "all" ];
     extraPodmanArgs = [
       "--security-opt=no-new-privileges"
       "--read-only"
     ];
     environment = {
+      "REDLIB_REDDIT_COOKIE_FILE" = "${sessionMount.inside}/sessions.txt";
+      "REDLIB_REDDIT_COOKIE_SET_OVER_18" = "on";
+      "REDLIB_REDDIT_COOKIE_OPT_IN_GATED" = "on";
+      "REDLIB_REDDIT_COOKIE_OPT_IN_QUARANTINED" = "on";
       "REDLIB_SFW_ONLY" = "off";
       "REDLIB_BANNER" = "";
       "REDLIB_ROBOTS_DISABLE_INDEXING" = "off";
