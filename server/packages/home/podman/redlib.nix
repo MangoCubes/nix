@@ -15,7 +15,6 @@ in
   custom.podman.containers.redlib = {
     image = "ghcr.io/nachtalb/redlib@sha256:85d694d73cc34e08a769a5ba7287d3ec3595463e9c14cd78a9a7f10fc39b1f7d";
     vpn = "redlib";
-    anubis = true;
     domain = [
       {
         url = "r.genit.al";
