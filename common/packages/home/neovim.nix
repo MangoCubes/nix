@@ -6,6 +6,14 @@
   ...
 }:
 let
+  isDesktop = builtins.elem config.custom.device.type [
+    "desktop"
+    "laptop"
+  ];
+  nvim-debug = pkgs.writeShellScriptBin "nvim-debug" ''
+    export NVIM_LOG_FILE="$PWD/neovim-debug-$(date +%Y%m%d-%H%M%S).log";
+    nvim -V16"$NVIM_LOG_FILE" "$@"
+  '';
   # Note to self:
   # If I am searching for a package because of an error "File `stuff.sty' not found", go to https://ctan.org/search and search for the package that contains that sty
   tex = (
@@ -32,12 +40,13 @@ in
 {
   home.packages = lib.mkMerge [
     (with unstable; [
+      nvim-debug
       nixd
       nixfmt
       fd
       tree-sitter
     ])
-    (lib.mkIf (config.custom.device.type == "desktop" || config.custom.device.type == "laptop") (
+    (lib.mkIf isDesktop (
       (with unstable; [
         w3m
         lua-language-server
