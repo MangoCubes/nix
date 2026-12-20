@@ -31,6 +31,7 @@
     enable = true;
     commands."Remote Lock" = "${pkgs.systemd}/bin/loginctl lock-session";
   };
+  custom.hibernation.enable = true;
   custom.traefik.enable = true;
   powerManagement.enable = true;
   programs.nix-ld.enable = true;

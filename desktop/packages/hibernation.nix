@@ -27,7 +27,6 @@ in
       systemd.services.prepare-swapfile = {
         description = "Prepare a swap file for hibernation";
         after = [ "systemd-modules-load.service" ];
-        wantedBy = [ srvName ];
         # Starting swap triggers this service too
         requiredBy = [ srvName ];
         before = [
@@ -39,14 +38,12 @@ in
         conflicts = [ "shutdown.target" ];
         path = [ pkgs.util-linux ];
         script = ''
-          if ${isSwapActive}; then
-            exit 0
-          fi
+          ${isSwapActive} && exit 0
 
           mem_kib=$(sed -n '/^MemTotal:/s/[^0-9]//gp' /proc/meminfo)
-          swap_bytes=$((mem_kib * 2048))
-          current_bytes=$(stat -c %s "${swapFile}" 2>/dev/null || echo 0)
-          if (( current_bytes < swap_bytes )); then
+          swap_bytes=$((mem_kib * 1024))
+          if [[ $(stat -c %s "${swapFile}" 2>/dev/null) != "$swap_bytes" ]]; then
+            rm -f "${swapFile}"
             mkswap --file --size "$swap_bytes" "${swapFile}"
           fi
         '';
@@ -60,7 +57,6 @@ in
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
-          # Would make it 700
           UMask = "0077";
         };
         restartIfChanged = false;
