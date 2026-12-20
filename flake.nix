@@ -82,6 +82,11 @@
       url = "git+ssh://git@git.int:2222/toolbox/imefix.git?ref=build";
       flake = false;
     };
+    rce-survey = {
+      url = "git+ssh://git@git.int:2222/toolbox/rce.git?ref=master";
+      inputs.nixpkgs.follows = "unstablePkg";
+      inputs.rust-overlay.follows = "rust-overlay";
+    };
   };
 
   # This @ sign binds inputs to the value that comes after it
