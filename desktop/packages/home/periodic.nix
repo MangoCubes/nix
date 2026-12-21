@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, osConfig, ... }:
 let
   genSys =
     {
@@ -37,7 +37,10 @@ in
     (genSys {
       name = "hourly";
       period = "1h";
-      command = ''${pkgs.libnotify}/bin/notify-send "Hourly Reminder" "An hour has passed since the last notification." '';
+      command = osConfig.custom.fn.notify {
+        title = "Hourly Reminder";
+        body = "An hour has passed since the last notification.";
+      };
       desc = "Run a set of commands every hour";
     })
   ];

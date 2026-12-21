@@ -1,5 +1,6 @@
 {
   config,
+  osConfig,
   lib,
   pkgs,
   ...
@@ -19,9 +20,19 @@ let
   rdpCmd = "${freerdp}/bin/sdl-freerdp /u:${username} /p:${password} /dynamic-resolution /drive:shared,${config.home.homeDirectory} /v:127.0.0.1";
   run-windows = pkgs.writeShellScriptBin "run-windows" ''
     if systemctl --user is-active --quiet "podman-windows"; then
-        ${pkgs.libnotify}/bin/notify-send "Opening RDP..." "Windows is already running.";
+        ${
+          osConfig.custom.fn.notify {
+            title = "Opening RDP...";
+            body = "Windows is already running.";
+          }
+        };
     else
-        ${pkgs.libnotify}/bin/notify-send "Booting Windows..." "Windows container is starting.";
+        ${
+          osConfig.custom.fn.notify {
+            title = "Booting Windows...";
+            body = "Windows container is starting.";
+          }
+        };
         systemctl --user start podman-windows;
     fi
     ${rdpCmd}

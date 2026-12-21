@@ -1,14 +1,20 @@
 {
   config,
   osConfig,
-  pkgs,
   lib,
   ...
 }:
 let
+  replaceId = ''--replace-id="$ID"'';
   inhibited =
     cmd:
-    ''err=$(systemctl ${cmd} --check-inhibitors=yes 2>&1) || ${pkgs.libnotify}/bin/notify-send "Shutdown Blocked" "$err";'';
+    "err=$(systemctl ${cmd} --check-inhibitors=yes 2>&1) || ${
+      osConfig.custom.fn.notify {
+        title = "Failed to ${cmd}";
+        body = "$err";
+        shell = true;
+      }
+    };";
 in
 (lib.optionals osConfig.custom.tablet.enable [
   {
@@ -61,7 +67,29 @@ in
   {
     key = "m";
     desc = "󱋈 Sync Mail";
-    cmd = ''ID=$(${pkgs.libnotify}/bin/notify-send --print-id "Syncing..." "Synchronising all mailboxes...") && systemctl --user restart mbsync && ${pkgs.libnotify}/bin/notify-send --replace-id="$ID" "Synced!" "All the mailboxes have been updated successfully." || ${pkgs.libnotify}/bin/notify-send --replace-id="$ID" "Sync failed!" "mbsync exited with code $?"'';
+    cmd = ''
+      ID=$(${
+        osConfig.custom.fn.notify {
+          title = "Syncing...";
+          body = "Synchronising all mailboxes...";
+          flags = "--print-id";
+        }
+      }) &&
+        systemctl --user restart mbsync &&
+        ${
+          osConfig.custom.fn.notify {
+            title = "Synced!";
+            body = "All the mailboxes have been updated successfully.";
+            flags = replaceId;
+          }
+        } ||
+        ${osConfig.custom.fn.notify {
+          title = "Sync failed!";
+          body = "mbsync exited with code $?";
+          shell = true;
+          flags = replaceId;
+        }}
+    '';
   }
   {
     key = "p";

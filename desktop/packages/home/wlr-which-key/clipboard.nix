@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  osConfig,
+  pkgs,
+  ...
+}:
 [
   {
     key = "t";
@@ -70,7 +75,11 @@
           if err=$(wl-paste | { ${cmd}; } 2>&1 >/dev/null); then
             wl-paste | { ${cmd}; } | wl-copy
           else
-            ${pkgs.libnotify}/bin/notify-send "Decoding failed" "$err"
+            ${osConfig.custom.fn.notify {
+              title = "Decoding failed";
+              body = "$err";
+              shell = true;
+            }}
           fi
         '';
         force = cmd: "wl-paste | { ${cmd}; } 2>/dev/null | wl-copy";

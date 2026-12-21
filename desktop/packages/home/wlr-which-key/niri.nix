@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ osConfig, ... }:
 [
   {
     key = "f";
@@ -33,6 +33,10 @@
   {
     key = "p";
     desc = "Show Window Information";
-    cmd = ''${pkgs.libnotify}/bin/notify-send "Niri Pick Window" "$(niri msg pick-window)"'';
+    cmd = osConfig.custom.fn.notify {
+      title = "Niri Pick Window";
+      body = "$(niri msg pick-window)";
+      shell = true;
+    };
   }
 ]

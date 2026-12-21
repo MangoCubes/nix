@@ -27,6 +27,17 @@
     ../packages/kdeconnect.nix
     ../packages/kde.nix
   ];
+  custom.fn.notify =
+    {
+      title,
+      body,
+      flags ? "",
+      shell ? false,
+    }:
+    let
+      arg = if shell then value: ''"${value}"'' else pkgs.lib.escapeShellArg;
+    in
+    "${pkgs.libnotify}/bin/notify-send ${flags} -- ${arg title} ${arg body}";
   custom.kdeconnect = {
     enable = true;
     commands."Remote Lock" = "${pkgs.systemd}/bin/loginctl lock-session";

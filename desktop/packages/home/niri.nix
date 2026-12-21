@@ -24,7 +24,13 @@ let
     )
   );
   qrscan = pkgs.writeShellScriptBin "qrscan" ''
-    selected_area=$(${pkgs.slurp}/bin/slurp) && ${pkgs.grim}/bin/grim -g "$selected_area" - | ${pkgs.zbar}/bin/zbarimg - | tee >(${pkgs.libnotify}/bin/notify-send "QR Code Captured" "$(cat)") | wl-copy;
+    selected_area=$(${pkgs.slurp}/bin/slurp) && ${pkgs.grim}/bin/grim -g "$selected_area" - | ${pkgs.zbar}/bin/zbarimg - | tee >(${
+      osConfig.custom.fn.notify {
+        title = "QR Code Captured";
+        body = "$(cat)";
+        shell = true;
+      }
+    }) | wl-copy;
   '';
   openmedia = pkgs.writeShellScriptBin "openmedia" (
     builtins.replaceStrings
