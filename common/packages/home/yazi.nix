@@ -290,7 +290,7 @@ in
         (lib.mkIf (!isServer) [
           {
             on = [ "L" ];
-            run = ''shell --orphan 'dragevac --load-dir "$PWD"' '';
+            run = ''shell --orphan 'dragevac dir "$PWD"' '';
             desc = "Mouse drag and drop current directory";
           }
           {
