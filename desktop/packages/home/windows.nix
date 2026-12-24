@@ -15,9 +15,10 @@ let
       ];
     })
   );
+  cmd = "SDL_VIDEO_ALLOW_SCREENSAVER=1 ${freerdp}/bin/sdl-freerdp";
   username = "Windows";
   password = "Password";
-  rdpCmd = "${freerdp}/bin/sdl-freerdp /u:${username} /p:${password} /dynamic-resolution /drive:shared,${config.home.homeDirectory} /v:127.0.0.1";
+  rdpCmd = "${cmd} /u:${username} /p:${password} /dynamic-resolution /drive:shared,${config.home.homeDirectory} /v:127.0.0.1";
   run-windows = pkgs.writeShellScriptBin "run-windows" ''
     if systemctl --user is-active --quiet "podman-windows"; then
         ${
@@ -37,7 +38,7 @@ let
     fi
     ${rdpCmd}
   '';
-  remoteRdp = pkgs.writeShellScriptBin "rdp" ''${freerdp}/bin/sdl-freerdp /v:$@ /u:$(secret-tool search Title 'Windows RDP' 2>&1 >/dev/null | sed -n 's/^attribute\.UserName = //p') /p:$(secret-tool lookup Title 'Windows RDP') /dynamic-resolution /drive:shared,${config.home.homeDirectory}'';
+  remoteRdp = pkgs.writeShellScriptBin "rdp" ''${cmd} /v:$@ /u:$(secret-tool search Title 'Windows RDP' 2>&1 >/dev/null | sed -n 's/^attribute\.UserName = //p') /p:$(secret-tool lookup Title 'Windows RDP') /dynamic-resolution /drive:shared,${config.home.homeDirectory}'';
 
 in
 {
