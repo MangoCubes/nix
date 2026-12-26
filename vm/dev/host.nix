@@ -69,7 +69,7 @@ in
           {
             networking.hostName = cfg.name;
             virtualisation = {
-              memorySize = cfg.memory * 1024;
+              memorySize = lib.mkIf (cfg.memory != null) (cfg.memory * 1024);
               cores = cfg.cores;
               diskSize = cfg.disk * 1024;
               forwardPorts = [
@@ -80,12 +80,6 @@ in
                 }
               ];
             };
-            swapDevices = lib.mkVMOverride [
-              {
-                device = "/var/lib/swapfile";
-                size = cfg.memory * 2 * 1024;
-              }
-            ];
           }
           ../../minimal/configuration.nix
           ./configuration.nix
@@ -95,10 +89,14 @@ in
       description = "Guest VM config";
     };
   };
+
   config = lib.mkIf cfg.enable {
     boot.kernelModules = [
       "kvm-intel"
       "kvm-amd"
     ];
+
+    systemd.services.${cfg.name}.serviceConfig.MemoryHigh =
+      if cfg.memory == null then "50%" else "${toString cfg.memory}G";
   };
 }
