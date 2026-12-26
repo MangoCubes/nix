@@ -13,7 +13,7 @@ let
     lib.optionalAttrs cfg.enable {
       ${cfg.name} = lib.hm.dag.entryBefore [ "*" ] {
         HostName = "localhost";
-        Port = 2222;
+        Port = cfg.port;
         ProxyJump = hostname;
         ForwardAgent = false;
         StrictHostKeyChecking = false;

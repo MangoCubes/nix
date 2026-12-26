@@ -20,6 +20,12 @@ in
       readOnly = true;
       default = "${config.networking.hostName}-vm";
     };
+    port = lib.mkOption {
+      type = lib.types.port;
+      readOnly = true;
+      default = 2222;
+      description = "Host connects to the VM over this SSH";
+    };
     memory = lib.mkOption {
       type = lib.types.nullOr lib.types.ints.positive;
       default = null;
@@ -65,7 +71,7 @@ in
               forwardPorts = [
                 {
                   host.address = "127.0.0.1";
-                  host.port = 2222;
+                  host.port = cfg.port;
                   guest.port = 22;
                 }
               ];
