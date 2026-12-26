@@ -22,6 +22,10 @@
     enable = true;
     androidStudio = true;
   };
+  custom.dev-vm = {
+    enable = true;
+    cores = 8;
+  };
   services.logind.settings.Login = {
     HandlePowerKey = "ignore";
   };

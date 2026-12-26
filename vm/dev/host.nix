@@ -35,20 +35,10 @@ in
       default = 64;
       description = "The guest's disk size in GB";
     };
-    readOnly = lib.mkOption {
+    shared = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
-      description = "Dirs shared with the VM (Read-only)";
-    };
-    readWrite = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [ ];
-      description = "Dirs shared with the VM";
-    };
-    hidden = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [ ];
-      description = "Full path that matches these regexes will be excluded by the VM, even if they are marked as readable";
+      description = "Folders shared with the VM";
     };
     system = lib.mkOption {
       type = lib.types.attrs;

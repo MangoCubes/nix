@@ -7,13 +7,16 @@
 }:
 let
   share =
-    writable:
-    map (directory: rec {
-      inherit writable;
+    directory:
+    let
       source = "${config.users.users."${username}".home}/${directory}";
+    in
+    {
+      inherit source;
+      writable = true;
       target = source;
       cache = "never";
-    });
+    };
 in
 {
   virtualisation.sharedDirectories = lib.mkForce (
@@ -21,7 +24,7 @@ in
       lib.imap0 (index: value: {
         name = "project${toString index}";
         inherit value;
-      }) (share false dev-vm.readOnly ++ share true dev-vm.readWrite)
+      }) (map share dev-vm.shared)
     )
   );
 }

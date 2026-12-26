@@ -31,4 +31,9 @@
     HandleLidSwitch = "suspend";
     HandlePowerKey = "poweroff";
   };
+  custom.dev-vm = {
+    enable = true;
+    cores = 20;
+    disk = 100;
+  };
 }
