@@ -58,6 +58,13 @@
           enable = true;
           readOnly = true;
         };
+        # Same for ~/.local/share/applications
+        dataFile = {
+          "applications/mimeapps.list".enable = lib.mkForce false;
+          "applications".source = pkgs.linkFarm "applications" {
+            "mimeapps.list" = config.xdg.configFile."mimeapps.list".source;
+          };
+        };
         configFile."configMedia" = {
           source = "${secrets.res}/media";
           recursive = true;

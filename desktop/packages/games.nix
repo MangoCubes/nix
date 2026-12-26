@@ -36,6 +36,7 @@
             target = "${prefix}/drive_c/Program Files (x86)/Battle.net/Battle.net Launcher.exe";
             prefixPath = prefix;
             compatTool = pkgs.proton-ge-bin;
+            desktopEntry.enable = true;
             dllOverrides.locationapi = "disabled";
             env = {
               DXVK_HUD = "compiler";
