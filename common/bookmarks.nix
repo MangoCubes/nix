@@ -40,7 +40,10 @@ in
       path = "${home}/Nextcloud/Documents/School/Research/Current";
       keys = [ "C" ];
     };
-
+    Podman = {
+      path = "${home}/.podman";
+      keys = [ "P" ];
+    };
     Quick = {
       path = "${home}/Sync/Quick";
       keys = [ "Q" ];

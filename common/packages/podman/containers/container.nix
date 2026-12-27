@@ -60,7 +60,12 @@ in
 {
   systemd = lib.mkIf (daily != null) (
     import ./container/backup.nix {
-      inherit pkgs name daily;
+      inherit
+        config
+        pkgs
+        name
+        ;
+      backupCmd = daily;
       mkDiskPathsScript = storage.mkDiskPathsScript;
     }
   );

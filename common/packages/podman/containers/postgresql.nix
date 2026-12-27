@@ -20,5 +20,6 @@ in
     POSTGRES_USER = name;
     POSTGRES_DB = "${name}-db";
   };
+  daily = ''pg_dump --username="$POSTGRES_USER" "$POSTGRES_DB"'';
   environmentFile = [ c.postgresql.secretEnvPath ];
 }

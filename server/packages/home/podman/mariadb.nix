@@ -7,7 +7,7 @@
   # UID: 999
   imports = [ secrets.server.packages.home.podman.other ];
   custom.podman.containers.mariadb = {
-    daily = "podman exec -it mariadb mariadb-dump --user=root --password=$MYSQL_ROOT_PASSWORD --lock-tables --all-databases > ${config.home.homeDirectory}/.podman/shared/backups/mariadb.sql";
+    daily = ''mariadb-dump --user=root --password="$MYSQL_ROOT_PASSWORD" --single-transaction --all-databases'';
     image = "mariadb:lts";
     backup = [ "shared/backups/mariadb" ];
     mounts = [

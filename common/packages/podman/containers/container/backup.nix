@@ -1,12 +1,16 @@
 {
+  config,
   pkgs,
   name,
-  daily,
+  backupCmd,
   mkDiskPathsScript,
 }:
 let
   service = "podman-${name}-daily";
-  cmd = pkgs.writeShellScriptBin "${name}-cmd" daily;
+  out = "${config.custom.bookmarks.Podman.path}/shared/backups/${name}.sql";
+  cmd = pkgs.writeShellScript "${name}-cmd" ''
+    ${pkgs.podman}/bin/podman exec ${name} sh -c ${pkgs.lib.escapeShellArg backupCmd} > "${out}.tmp" && mv "${out}.tmp" "${out}"
+  '';
 in
 {
   timers."${service}" = {
@@ -23,7 +27,7 @@ in
     Service = {
       Type = "oneshot";
       ExecStartPre = mkDiskPathsScript;
-      ExecStart = "${cmd}/bin/${name}-cmd";
+      ExecStart = "${cmd}";
     };
   };
 }
