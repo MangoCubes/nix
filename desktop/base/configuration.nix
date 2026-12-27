@@ -48,4 +48,8 @@
   programs.nix-ld.enable = true;
   boot.kernelParams = [ "mem_sleep_default=s2idle" ];
   systemd.services.NetworkManager-wait-online.enable = false;
+  environment.pathsToLink = [
+    "/share/applications"
+    "/share/xdg-desktop-portal"
+  ];
 }

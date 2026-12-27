@@ -12,6 +12,7 @@
   # In this case, `username` is "main" (defined in `specialArgs` in flake.nix)
   # Anything in this does not affect other users (such as root)
   # This is basically `configuration.nix`, but just for user "main", and does not have certain options that would usually require root
+  home-manager.useUserPackages = true;
   home-manager.users = {
     "${username}" =
       {
