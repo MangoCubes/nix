@@ -15,6 +15,10 @@
     ../vm/dev/host.nix
   ];
   custom.ssh = config.custom.device.type != "vm";
+  nix.optimise = {
+    automatic = true;
+    dates = [ "weekly" ];
+  };
   services.udisks2 = {
     enable = true;
     mountOnMedia = true;

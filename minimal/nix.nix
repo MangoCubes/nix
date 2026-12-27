@@ -33,9 +33,5 @@
       dates = "daily";
       options = "--delete-older-than 10d";
     };
-    optimise = {
-      automatic = true;
-      dates = [ "weekly" ];
-    };
   };
 }
