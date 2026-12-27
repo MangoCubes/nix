@@ -41,7 +41,7 @@ in
           ${isSwapActive} && exit 0
 
           mem_kib=$(sed -n '/^MemTotal:/s/[^0-9]//gp' /proc/meminfo)
-          swap_bytes=$((mem_kib * 1024))
+          swap_bytes=$((((mem_kib / ${toString (1024 * 1024)}) + 1) * ${toString (1024 * 1024 * 1024)}))
           if [[ $(stat -c %s "${swapFile}" 2>/dev/null) != "$swap_bytes" ]]; then
             rm -f "${swapFile}"
             mkswap --file --size "$swap_bytes" "${swapFile}"
@@ -52,7 +52,7 @@ in
         unitConfig = {
           DefaultDependencies = false;
           # We need / to be available ofc
-          RequiresMountsFor = [ (builtins.dirOf swapFile) ];
+          RequiresMountsFor = [ (dirOf swapFile) ];
         };
         serviceConfig = {
           Type = "oneshot";
