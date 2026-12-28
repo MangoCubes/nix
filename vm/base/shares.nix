@@ -26,5 +26,12 @@ in
         inherit value;
       }) (map share dev-vm.shared)
     )
+    // {
+      nix-store = {
+        source = builtins.storeDir;
+        target = "/nix/.ro-store";
+        cache = "always";
+      };
+    }
   );
 }

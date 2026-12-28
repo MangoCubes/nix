@@ -3,7 +3,6 @@
   virtualisation = {
     graphics = false;
     writableStoreUseTmpfs = false;
-    useNixStoreImage = true;
     writableStore = true;
     qemu.forceAccel = true;
     qemu.options = [ "-set drive.drive1.discard=unmap" ];
