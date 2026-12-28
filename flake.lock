@@ -583,11 +583,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798103367,
-        "narHash": "sha256-0Y4qHZF1tcTD2BOssFUYe51o9e5VHXyq1/sg/8WCzBU=",
+        "lastModified": 1798417266,
+        "narHash": "sha256-LbURODCPT5Mg0LpVcjhAGFeYNpxETrqrxAOOTJaeZv4=",
         "ref": "master",
-        "rev": "5ebf13b27eff064a37514f437ed459db4a47f599",
-        "revCount": 1,
+        "rev": "7dc851a1d8d58bd914f77f704a76b6d3ceb710e0",
+        "revCount": 3,
         "type": "git",
         "url": "ssh://git@git.int:2222/toolbox/vudb.git"
       },

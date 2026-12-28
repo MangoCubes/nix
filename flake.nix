@@ -244,19 +244,6 @@
         (genSystem ./server { inherit hostname extraModules; });
     in
     {
-      # This creates a development shell
-      # With this, I can open development environment for this config folder by entering `nix develop`
-      devShell.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.mkShell {
-        shellHook =
-          let
-            initFile = pkgs.writeText ".bashrc" ''
-              nvim .
-            '';
-          in
-          ''
-            bash --init-file ${initFile}; exit
-          '';
-      };
       # This is the definition of my device named `laptop2`
       # To load config for this device, I would type `sudo nixos-rebuild --flake path:///home/main/Sync/NixConfig#laptop2 switch` if I didn't write a script for this
       nixosConfigurations.laptop2 = nixpkgs.lib.nixosSystem (genDesktopSystem {
