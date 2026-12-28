@@ -14,6 +14,7 @@
   options.custom.ssh = lib.mkEnableOption "Enable SSH access";
 
   config = lib.mkIf config.custom.ssh {
+    security.pam.sshAgentAuth.enable = true;
     services.openssh =
       let
         allowPassword =
