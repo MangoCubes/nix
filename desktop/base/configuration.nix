@@ -40,7 +40,10 @@
     "${pkgs.libnotify}/bin/notify-send ${flags} -- ${arg title} ${arg body}";
   custom.kdeconnect = {
     enable = true;
-    commands."Remote Lock" = "${pkgs.systemd}/bin/loginctl lock-session";
+    commands = {
+      "Remote Lock" = "${pkgs.systemd}/bin/loginctl lock-session";
+      "Power Off" = "${pkgs.systemd}/bin/systemctl poweroff";
+    };
   };
   custom.hibernation.enable = true;
   custom.traefik.enable = true;
