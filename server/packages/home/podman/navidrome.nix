@@ -26,4 +26,15 @@
       }
     ];
   };
+  services.podman.containers.navidrome.extraConfig.Unit =
+    let
+      mounts = [
+        "rclone-koofr.service"
+        "rclone-drive.service"
+      ];
+    in
+    {
+      After = mounts;
+      Requires = mounts;
+    };
 }
