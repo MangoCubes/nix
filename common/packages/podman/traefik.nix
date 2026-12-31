@@ -147,6 +147,7 @@ in
                 "Host(`proxy.${osConfig.networking.hostName}.local`)";
               "traefik.http.routers.traefik-dashboard.entrypoints" = "websecure";
               "traefik.http.routers.traefik-dashboard.service" = "api@internal";
+              "traefik.http.routers.traefik-dashboard.middlewares" = "m-ip@file";
               "traefik.http.routers.traefik-dashboard.tls" = "true";
               "traefik.http.routers.traefik-dashboard.tls.certResolver" = "localca";
             };

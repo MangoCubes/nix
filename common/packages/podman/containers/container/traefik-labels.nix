@@ -20,10 +20,13 @@ let
       routerName = "${name}-${toString index}";
       router = "traefik.http.routers.${routerName}";
       service = "traefik.http.services.s-${routerName}";
+      # Need to check if the route has rule instead of url
+      isInternal =
+        entry.url != null && (lib.hasSuffix ".int" entry.url || lib.hasSuffix ".local" entry.url);
       certResolver =
         if entry.url == null then
           entry.certResolver
-        else if lib.hasSuffix ".local" entry.url || lib.hasSuffix ".int" entry.url then
+        else if isInternal then
           "localca"
         else
           "letsencrypt";
@@ -38,6 +41,11 @@ let
       "${service}.loadbalancer.server.port" = toString entry.port;
     }
     // flattenAttrs router entry.extraRouterConfig
+    // lib.optionalAttrs isInternal {
+      "${router}.middlewares" = lib.concatStringsSep "," (
+        [ "m-ip@file" ] ++ entry.extraRouterConfig.middlewares
+      );
+    }
     // flattenAttrs service entry.extraServiceConfig;
 in
 lib.mkIf (domain != null) (
