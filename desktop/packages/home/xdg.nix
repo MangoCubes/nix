@@ -91,6 +91,7 @@ in
       ];
       extraPortals = with pkgs; [
         xdg-desktop-portal-termfilechooser
+        xdg-desktop-portal-gnome
       ];
       config = {
         common = {
@@ -100,6 +101,9 @@ in
           ];
           "org.freedesktop.impl.portal.FileChooser" = [
             "termfilechooser"
+          ];
+          "org.freedesktop.impl.portal.ScreenCast" = [
+            "gnome"
           ];
         };
       };
